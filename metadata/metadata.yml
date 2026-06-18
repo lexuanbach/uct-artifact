@@ -1,0 +1,27 @@
+metadata_version: 1
+name: "Calibrated Per-Node Uncertainty for Spectral Community Tracking in Temporal Networks"
+description: >
+  Reproducible artifact for the paper "Calibrated Per-Node Uncertainty for
+  Spectral Community Tracking in Temporal Networks" (submitted to IEEE
+  Transactions on Network Science and Engineering). UCT tracks communities in a
+  temporal network with a temporally regularized supra-Laplacian spectral
+  embedding and attaches to each node a per-node membership uncertainty derived
+  from a Davis-Kahan eigenspace-perturbation bound. The uncertainty is a
+  one-sided stability score (small score = stable assignment); a separate
+  split-conformal layer turns the same spectral geometry into prediction sets
+  with finite-sample, user-chosen coverage. On a synthetic dynamic stochastic
+  block model with known ground truth, the score is calibrated in the ranking
+  sense (its AUROC for "uncertain implies wrong" rises with separation) and
+  uncertainty-guided abstention beats random abstention; two real SocioPatterns
+  contact networks serve as a qualitative external-validity demonstration (they
+  have no ground-truth communities, so they do not test calibration). The
+  capsule regenerates every results/*.json behind the paper's tables and
+  figures and verifies that the rendered tables reproduce from those JSONs.
+  Pure-Python, CPU-only, deterministic.
+authors:
+  - name: "Xuan-Bach Le"
+    affiliations:
+      - name: "Faculty of Computer Science and Engineering, Ho Chi Minh City University of Technology (HCMUT), VNU-HCM, Vietnam"
+corresponding_contributor:
+  name: "Xuan-Bach Le"
+  email: "lexuanbach@hcmut.edu.vn"

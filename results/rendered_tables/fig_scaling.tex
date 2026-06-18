@@ -1,0 +1,17 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=4.6cm,font=\footnotesize,
+  xlabel={nodes $n$},ylabel={ms / snapshot},xmode=log,ymode=log,
+  log basis x=10,grid=both,legend pos=north west,legend style={font=\scriptsize},
+  every axis plot/.append style={very thick}]
+\addplot[mark=*,blue] coordinates {(120,0.664) (300,3.571) (600,14.677) (1200,78.242) (2400,625.864)}; \addlegendentry{Dense \texttt{eigh} ($O(n^3)$)}
+\addplot[mark=square*,red] coordinates {(120,0.952) (300,1.485) (600,2.349) (1200,5.120) (2400,14.946)}; \addlegendentry{Sparse \texttt{eigsh}}
+\end{axis}
+\end{tikzpicture}
+\caption{Per-snapshot embedding cost on fixed-degree graphs. The sparse Lanczos
+solver scales near-linearly while dense \texttt{eigh} is cubic, a
+$\mathbf{42\times}$ speedup at
+$n{=}2400$.}
+\label{fig:scaling}
+\end{figure}

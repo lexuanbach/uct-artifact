@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{Why real-data uncertainty is high. A small eigengap $\gapsym_K$ makes the
+radius $R{=}\norm{\Emat}_2/\gapsym_K$ large relative to the margin $\bar m$, so
+$\bar u{=}R/(R{+}\bar m)\!\to\!1$: the score correctly flags a weak spectral signal.}
+\label{tab:realdecomp}
+\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lccccc}
+\toprule
+Network & $\bar u$ $\downarrow$ & $\gapsym_K$ $\uparrow$ & $\norm{\Emat}_2$ $\downarrow$ & $R$ $\downarrow$ & $\bar m$ $\uparrow$ \\
+\midrule
+Hypertext'09 & 0.953 & 0.021 & 1.65 & 102.2 & 0.656 \\
+Infectious & 0.959 & 0.065 & 1.69 & 28.2 & 0.875 \\
+\bottomrule
+\end{tabular}
+\end{table}

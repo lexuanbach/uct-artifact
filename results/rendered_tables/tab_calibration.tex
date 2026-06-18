@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\caption{Uncertainty calibration. AUROC ranks ``uncertain$\Rightarrow$wrong''
+($0.5$=chance) for \emph{DK} and \emph{Bootstrap}. Retained error is at $80\%$
+coverage, guided versus random. $^{*}$/$^{**}$ mark guided over random at
+$p<0.05$/$0.01$.}
+\label{tab:calibration}
+\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcclc}
+\toprule
+& \multicolumn{2}{c}{AUROC (uncertain$\Rightarrow$wrong)} & \multicolumn{2}{c}{Retained err.\ @80\%} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$r$ & DK $\uparrow$ & Bootstrap $\uparrow$ & Guided $\downarrow$ & Random $\downarrow$ \\
+\midrule
+2.0 & \textbf{0.523} & 0.504 & 0.489 & 0.494 \\
+2.5 & \textbf{0.542} & 0.527 & 0.241 & 0.245 \\
+3.0 & \textbf{0.653} & 0.572 & 0.056$^{**}$ & 0.068 \\
+4.0 & \textbf{0.808} & 0.609 & 0.003$^{**}$ & 0.007 \\
+6.0 & \textbf{0.978} & 0.465 & 0.000 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}

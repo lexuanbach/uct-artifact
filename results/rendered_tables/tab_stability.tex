@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{Within-regime temporal stability (consecutive-snapshot ARI, planted change
+steps excluded), best method per separation in bold. $^{*}$/$^{**}$ mark \method{}
+over \emph{Smooth} at $p<0.05$/$0.01$.}
+\label{tab:stability}
+\footnotesize\setlength{\tabcolsep}{6pt}
+\begin{tabular}{llllll}
+\toprule
+\multirow{2}{*}{Method} & \multicolumn{5}{c}{Separation $r$} \\
+\cmidrule(lr){2-6}
+ & $2.0$ & $2.5$ & $3.0$ & $4.0$ & $6.0$ \\
+\midrule
+Spectral & 0.004 & 0.072 & 0.289 & 0.831 & \textbf{0.999} \\
+Smooth & 0.129 & \textbf{0.465} & 0.687 & 0.827 & 0.858 \\
+\textbf{\method{}} & \textbf{0.219}$^{**}$ & 0.446 & \textbf{0.778}$^{**}$ & \textbf{0.972}$^{**}$ & \textbf{0.999}$^{**}$ \\
+\bottomrule
+\end{tabular}
+\end{table}

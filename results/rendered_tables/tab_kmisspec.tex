@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Robustness to misspecifying the number of communities $K$ (true $K{=}3^\dagger$).
+Tracking peaks at the correct $K$ and degrades gracefully, and the uncertainty stays
+informative (AUROC above chance) throughout.}
+\label{tab:kmisspec}
+\footnotesize\setlength{\tabcolsep}{8pt}
+\begin{tabular}{lcc}
+\toprule
+$K$ used & NMI $\uparrow$ & AUROC $\uparrow$ \\
+\midrule
+2 & 0.489 & 0.590 \\
+3$^\dagger$ & 0.761 & 0.653 \\
+4 & 0.689 & 0.576 \\
+5 & 0.636 & 0.532 \\
+\bottomrule
+\end{tabular}
+\end{table}

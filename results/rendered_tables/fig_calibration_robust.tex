@@ -1,0 +1,18 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=4.6cm,font=\footnotesize,
+  xlabel={separation $r$},ylabel={AUROC (uncertain$\Rightarrow$wrong)},
+  grid=both,ymin=0.45,legend pos=south east,legend style={font=\scriptsize},
+  every axis plot/.append style={very thick}]
+\addplot[mark=*,blue] coordinates {(2.0,0.523) (2.5,0.542) (3.0,0.653) (4.0,0.808) (6.0,0.978)}; \addlegendentry{SBM}
+\addplot[mark=triangle*,red] coordinates {(2.0,0.497) (3.0,0.636) (4.0,0.805) (6.0,0.988)}; \addlegendentry{degree-corrected SBM}
+\draw[densely dashed,gray] (axis cs:2,0.5) -- (axis cs:6,0.5);
+\node[font=\scriptsize,gray,anchor=south east] at (axis cs:6,0.5) {chance};
+\end{axis}
+\end{tikzpicture}
+\caption{The Davis\textendash{}Kahan uncertainty stays calibrated under strong degree
+heterogeneity. AUROC on the degree-corrected SBM tracks the plain-SBM curve, rising from
+chance below detectability to near $1$ once recoverable.}
+\label{fig:dccal}
+\end{figure}

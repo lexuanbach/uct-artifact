@@ -1,0 +1,17 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=4.6cm,font=\footnotesize,
+  xlabel={smoothing strength $\omega$},ylabel={tracking NMI},
+  grid=both,ymin=0.4,enlarge x limits=0.08,
+  every axis plot/.append style={very thick}]
+\addplot[mark=*,blue,error bars/.cd,y dir=both,y explicit] coordinates {(0.0,0.499) +- (0,0.021) (0.5,0.718) +- (0,0.022) (1.0,0.761) +- (0,0.020) (2.0,0.779) +- (0,0.026) (4.0,0.742) +- (0,0.025) (8.0,0.691) +- (0,0.019)};
+\draw[densely dashed,gray] (axis cs:1,0.4) -- (axis cs:1,1);
+\node[font=\scriptsize,gray,anchor=south west] at (axis cs:1,0.42) {deployed $\omega{=}1$};
+\end{axis}
+\end{tikzpicture}
+\caption{Tracking accuracy is unimodal and flat in $\omega$ at $r{=}3$. The deployed
+$\omega{=}1$ sits on the plateau near the optimum, so the method is not sensitive to
+this choice.}
+\label{fig:sensitivity}
+\end{figure}

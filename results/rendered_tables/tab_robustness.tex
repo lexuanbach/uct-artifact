@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Two robustness checks. Split-conformal coverage with TRAIN-ONLY centroids
+(no calibration/test leakage) still holds the nominal $0.90$, and the DK uncertainty
+stays calibrated on a degree-corrected SBM.}
+\label{tab:robustness}
+\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lccc}
+\toprule
+& \multicolumn{2}{c}{Conformal (train-only)} & DC-SBM \\
+\cmidrule(lr){2-3}
+$r$ & Coverage $\uparrow$ & Set size $\downarrow$ & AUROC $\uparrow$ \\
+\midrule
+2.0 & 0.910 & 2.53 & 0.497 \\
+2.5 & 0.910 & 2.03 & -- \\
+3.0 & 0.902 & 1.32 & 0.636 \\
+4.0 & 0.893 & 0.90 & 0.805 \\
+6.0 & 0.923 & 0.92 & 0.988 \\
+\bottomrule
+\end{tabular}
+\end{table}

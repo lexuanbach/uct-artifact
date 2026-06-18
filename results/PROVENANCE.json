@@ -1,0 +1,38 @@
+{
+  "artifact": "UCT - Calibrated Per-Node Uncertainty for Spectral Community Tracking in Temporal Networks",
+  "venue": "IEEE Transactions on Network Science and Engineering (submission)",
+  "single_source_of_truth": {
+    "results/main.json": "run_main.py -- 8-seed DSBM noise sweep, change-point sweep, Davis-Kahan theory check, real-network summaries",
+    "results/conformal.json": "run_conformal.py -- split-conformal coverage over the separation sweep",
+    "results/extra.json": "run_extra.py -- scaling, omega/k sensitivity, DC-SBM, multilayer, UASE, conformal-leak, real-data decomposition",
+    "results/rendered_tables/": "scripts/make_tables.py renders every manuscript table/figure from the JSONs above; check_results.py verifies tables == JSON"
+  },
+  "config": {
+    "main": {"K": 3, "omega": 1.0, "B": 60, "seeds": 8, "n": 120, "T_noise": 8, "T_changepoint": 10, "p_out": 0.06},
+    "conformal": {"K": 3, "n": 120, "T": 8, "p_out": 0.06, "change_points": [3, 6], "frac": 0.3, "alphas": [0.05, 0.10, 0.20], "seeds": 5, "split": "50/50 calibration/test per snapshot"},
+    "smoke": {"seeds": 3, "B": 20, "note": "reduced sweep; writes results/main_smoke.json and does NOT overwrite results/main.json"}
+  },
+  "claims_scope": {
+    "uncertainty": "one-sided Davis-Kahan stability score (small score = stable assignment); not a per-node misclassification probability",
+    "calibration": "ranking sense only -- AUROC for 'uncertain implies wrong'; measured on the synthetic DSBM where ground truth exists",
+    "coverage": "finite-sample, distribution-free, via the separate split-conformal layer (run_conformal.py)",
+    "real_data": "two SocioPatterns networks are a qualitative external-validity demonstration; they have no ground-truth communities and do NOT test calibration"
+  },
+  "determinism": {
+    "rng": "numpy.random.default_rng seeded by integers",
+    "string_seeds": "hashlib.md5 (never Python hash(), which is PYTHONHASHSEED-randomized)",
+    "eigenvectors": "signs fixed by a deterministic convention",
+    "reproducibility": "re-running in a fresh process reproduces identical numbers; result JSONs are byte-stable"
+  },
+  "data_provenance": {
+    "synthetic_dsbm": "generated on the fly from fixed seeds (the controlled object carrying the calibration claim)",
+    "real_sociopatterns": "real face-to-face contact networks from the KONECT collection (SocioPatterns project): hypertext (Hypertext 2009 conference, 113 nodes) and infectious (Infectious exhibition, 410 nodes); bundled under code/data/sociopatterns, format 'u v weight timestamp', redistributable"
+  },
+  "environment": {
+    "language": "Python >= 3.10",
+    "dependencies_floor": ["numpy>=1.24", "scipy>=1.10", "scikit-learn>=1.2", "networkx>=3.0"],
+    "dependencies_locked": ["numpy==2.4.6", "scipy==1.17.1", "scikit-learn==1.9.0", "networkx==3.6.1"],
+    "compute": "CPU-only; no GPU, no external solver, no network access",
+    "runtime": {"smoke": "~30 s", "full": "~5-8 min on a laptop CPU"}
+  }
+}

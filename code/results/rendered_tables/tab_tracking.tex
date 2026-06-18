@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{Tracking accuracy (NMI, mean over $8$ seeds) on the synthetic DSBM, best method per separation in bold. \method{} beats per-snapshot \emph{Spectral}, multilayer modularity, and UASE in the recoverable regime. $^{*}$/$^{**}$ mark significance over \emph{Spectral} at $p<0.05$/$0.01$.}
+\label{tab:tracking}
+\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llllll}
+\toprule
+\multirow{2}{*}{Method} & \multicolumn{5}{c}{Separation $r$} \\
+\cmidrule(lr){2-6}
+ & $2.0$ & $2.5$ & $3.0$ & $4.0$ & $6.0$ \\
+\midrule
+Louvain & 0.062 & 0.114 & 0.234 & 0.790 & \textbf{0.998} \\
+Spectral & 0.086 & 0.249 & 0.499 & 0.888 & \textbf{0.999} \\
+Smooth & \textbf{0.248} & \textbf{0.568} & 0.751 & 0.872 & 0.900 \\
+Multilayer & 0.040 & 0.125 & 0.328 & 0.841 & 0.966 \\
+UASE & 0.080 & 0.294 & 0.485 & 0.779 & 0.973 \\
+\textbf{\method{}} & 0.116$^{*}$ & 0.415$^{**}$ & \textbf{0.761}$^{**}$ & \textbf{0.972}$^{**}$ & \textbf{0.999} \\
+\bottomrule
+\end{tabular}
+\end{table}
